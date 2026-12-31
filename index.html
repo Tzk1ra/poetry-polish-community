@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 写诗实验室与诗词打磨社区展示页：用互动方式读懂 ACL 2025 论文 BIPro——遮住一句再重写，让格律诗越磨越好；在线打磨与诗社社区跳转至 WorkBuddy 在线版。">
+  <title>当 AI 学会写诗 · BIPro 互动实验室</title>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-seal" aria-hidden="true">诗</span>
+      <span class="brand-name">AI 写诗实验室</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#why">难在哪</a>
+      <a href="#method">BIPro 方法</a>
+      <a href="#results">实验证据</a>
+      <a href="#cases">同题对比</a>
+      <a href="https://poetry-polish-community.app.workbuddy.host/workshop.html?sharecode=5SVN7PJ62T" target="_blank" rel="noopener" class="nav-cta">在线打磨</a>
+      <a href="https://poetry-polish-community.app.workbuddy.host/community.html?sharecode=5SVN7PJ62T" target="_blank" rel="noopener" class="nav-cta">诗社社区</a>
+      <a href="#checker">格律体检</a>
+      <a href="#practice">动手</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero-ink" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>ACL 2025 论文可视化 · 互动科普</p>
+          <h1>当 AI<br><em>学会写诗</em></h1>
+          <p class="lede">一个约 100 亿参数的小模型，不改权重、不做额外训练，只靠“遮住一句再重写”，在盲评里写出的格律诗超过了作诗专用系统，并逼近人类入围作品。</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#demo">去做遮句实验</a>
+            <a class="btn btn-ghost" href="#why">先看它难在哪</a>
+          </div>
+          <p class="hero-note">论文：<cite>BIPro: Zero-shot Chinese Poem Generation via Block Inverse Prompting Constrained Generation Framework</cite>（Xu Zou，ACL 2025）</p>
+        </div>
+        <div class="hero-poem-wrap reveal">
+          <div class="hero-poem-card">
+            <div class="poem-pin" aria-hidden="true"></div>
+            <div class="v-poem" aria-label="BIPro 作品，题目燕子">
+              <div>乱入谁家碧瓦中</div>
+              <div>啄泥衔草过墙墉</div>
+              <div>梁间语软娇商量</div>
+              <div>却向檀郎觅处缝</div>
+            </div>
+            <div class="hero-poem-meta">
+              <span class="mini-tag">BIPro 作品 · 题目《燕子》</span>
+              <span class="mini-score">综合 6.70</span>
+              <span class="mini-vs">同题人类诗 6.20</span>
+            </div>
+          </div>
+          <div class="seal-stamp" aria-hidden="true">墨<br>戏</div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#why" aria-label="向下滚动">
+        <span></span>向下读
+      </a>
+    </section>
+
+    <!-- ============ Why ============ -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">01 / 难在哪</p>
+          <h2>会写字，<br>不等于会写诗</h2>
+          <p class="sec-lede">大模型能谈哲学、写代码，却常在四句五言诗上翻车。因为格律诗同时要求三件相互冲突的事：每一条都是硬约束，而模型只能从左到右、一个字一个字往外写。</p>
+        </header>
+
+        <div class="constraint-grid">
+          <article class="constraint-card reveal">
+            <span class="char-badge">格</span>
+            <h3>格式之锁</h3>
+            <p>五言绝句四句、每句五字；偶句押韵，还要讲平仄。多一字、少一句、韵部出错，都算不合格。</p>
+          </article>
+          <article class="constraint-card reveal">
+            <span class="char-badge">韵</span>
+            <h3>押韵之绳</h3>
+            <p>旧体诗按《平水韵》分韵部。“浓、松”属二冬，而“中”属一东——现代普通话都读 ong，古代却是两个韵部。</p>
+          </article>
+          <article class="constraint-card reveal">
+            <span class="char-badge">境</span>
+            <h3>意境之核</h3>
+            <p>格式全对也可能像顺口溜。切题、有画面、有诗味，还要避免抄名句、凑韵和节气硬伤。</p>
+          </article>
+        </div>
+
+        <div class="dead-end reveal">
+          <div class="dead-end-flow" aria-hidden="true">
+            <span>题目</span><span class="arrow">→</span><span>第 1 字</span><span class="arrow">→</span><span>第 2 字</span><span class="arrow">→</span><span>……</span><span class="arrow">→</span><span>第 20 字</span>
+          </div>
+          <p><strong>直接生成的死结：</strong>写到第 2 句发现韵脚不对，前面的字已经写完，改不了，只能将错就错；想换一个更妙的意象，也得把整首诗重新生成。</p>
+        </div>
+
+        <div class="routes">
+          <p class="routes-title reveal">当时主要有三条路线</p>
+          <div class="route-grid">
+            <div class="route-item reveal">
+              <span class="route-num">A</span>
+              <h4>作诗专用系统</h4>
+              <p>诗三百、Yusheng 等，用上百万首古诗词训练，格式稳、像古诗，但多是“按格律填句子”。</p>
+            </div>
+            <div class="route-item reveal">
+              <span class="route-num">B</span>
+              <h4>通用大模型直接写</h4>
+              <p>GLM-4 等通用大模型，知识和联想强，但受限于逐字生成，常出格、犯常识错误，或改写名句。</p>
+            </div>
+            <div class="route-item route-hl reveal">
+              <span class="route-num">C</span>
+              <h4>BIPro：换一种写法</h4>
+              <p>模型不动，只在推理阶段反复“遮句重写”。用更多推理算力，换更高的诗作质量。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Method ============ -->
+    <section class="section section-ink" id="method">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker light">02 / 方法</p>
+          <h2>BIPro：<br>让模型学会回头改</h2>
+          <p class="sec-lede">它的核心不是更大的模型，而是把“分块生成”和“遮句重写”结合起来，模仿人类写诗时反复推敲的过程。</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-no">1</span>
+            <div>
+              <h3>分块生成，不只会往后写</h3>
+              <p>GLM-10B-Chinese 这类分块模型能利用前后文补全中间的字。把某句遮住，让它填入；缺了哪句都能补，才谈得上“改”。</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">2</span>
+            <div>
+              <h3>约束筛选，先保住格律</h3>
+              <p>同时保持 6 条候选（beam），每写一句都用平水韵校验器检查句数、字数、偶句押韵、平仄交替等 8 条规则；出格的候选换掉。</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">3</span>
+            <div>
+              <h3>revise：遮住上一句重写</h3>
+              <p>每写完下一句，就把上一句遮住重补一遍，用分块模型的困惑度打分；新句分数更高才替换。实验里最多做了 20 轮。</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">4</span>
+            <div>
+              <h3>rewrite：整首诗再磨几遍</h3>
+              <p>全诗写完后，逐句遮住重写，一轮轮循环，直到没有任何一句能变得更好。计算更贵，但诗也更耐读。</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="method-note reveal">
+          <p><strong>和旧式“逆向提示”的区别：</strong>旧方法需要人工把一句话改写成意思相同的“逆表述”，遇到说不清的意思就失效；BIPro 直接遮字，用分块模型的困惑度当分数，简单得多。</p>
+        </aside>
+
+        <!-- Interactive mask demo -->
+        <div class="demo-panel reveal" id="demo">
+          <div class="demo-head">
+            <div>
+              <p class="demo-kicker">互动演示 · 遮句实验</p>
+              <h3>亲手把第 4 句遮住，再让它重写</h3>
+            </div>
+            <span class="demo-badge">脚本演示模式示例（模拟打分）</span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-paper" aria-live="polite">
+              <p class="demo-title">《春夜》</p>
+              <ol class="demo-lines" id="demoLines"></ol>
+              <div class="demo-poem-meta">
+                <span id="demoStatus" class="status-pill">点击右侧按钮开始</span>
+              </div>
+            </div>
+            <div class="demo-side">
+              <div class="score-row">
+                <aside>
+                  <span class="score-label">综合分</span>
+                  <strong id="demoScore">4.10</strong>
+                  <small id="demoJudge">质检 5.60 · 规则 −1.50</small>
+                </aside>
+                <aside>
+                  <span class="score-label">押韵检查</span>
+                  <strong id="demoRhymeResult" class="bad">出韵</strong>
+                  <small id="demoRhymeDetail">第 2 句「丛」与第 4 句「升」不同韵部</small>
+                </aside>
+              </div>
+              <div class="demo-actions">
+                <button class="btn btn-solid btn-sm" id="btnMask" type="button">① 遮住第 4 句</button>
+                <button class="btn btn-ghost-dark btn-sm" id="btnRewrite" type="button" disabled>② 让模型补写</button>
+                <button class="btn btn-ghost-dark btn-sm" id="btnAccept" type="button" disabled>③ 比较并采纳</button>
+                <button class="btn btn-text btn-sm" id="btnReset" type="button">重置</button>
+              </div>
+              <p class="demo-trace" id="demoTrace">遮住之后，模型要补出五个字；如果综合分更高就替换，否则保留原句。</p>
+            </div>
+          </div>
+          <p class="demo-foot">注：为了在网页里直观看到“遮住—补写—比较”的过程，这里固定了脚本演示模式下的一组真实运行数据，分数由该脚本的模拟评委给出，不是论文里 GLM-10B 的原始打分。论文中评委是分块模型的困惑度。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Results ============ -->
+    <section class="section" id="results">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">03 / 证据</p>
+          <h2>100 亿参数的小模型，<br>凭什么写出好诗？</h2>
+          <p class="sec-lede">12 位业余格律诗人盲评，诗作匿名、同题随机排序。实验分两场：开放域命题（42 题、6 个系统）和同题对写（87 题，与人类入围诗同台）。</p>
+        </header>
+
+        <div class="stat-grid">
+          <article class="stat-card reveal">
+            <p class="stat-num">5.27</p>
+            <p class="stat-name">开放域综合分 · 六系统第一</p>
+            <p class="stat-sub">作诗专用系统诗三百为 5.13，Yusheng 为 4.62。</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-num">5.54</p>
+            <p class="stat-name">同题对写 · 逼近人类</p>
+            <p class="stat-sub">高于同题直接生成的 4.65；人类入围诗 6.37，差距已缩小。</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-num">7000<span> vs 50</span></p>
+            <p class="stat-name">每首诗的 token 消耗</p>
+            <p class="stat-sub">推理阶段多花约 140 倍算力；单张 A100 一分钟内完成。</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-num">$0.002</p>
+            <p class="stat-name">每首诗的 API 成本（约）</p>
+            <p class="stat-sub">按论文给出的价格估算，用算力换质量，成本可接受。</p>
+          </article>
+        </div>
+
+        <div class="charts-wrap reveal">
+          <div class="chart-controls" role="tablist" aria-label="切换评分指标">
+            <button class="seg-btn active" data-metric="overall" role="tab" aria-selected="true" type="button">综合分 Overall</button>
+            <button class="seg-btn" data-metric="ar" role="tab" aria-selected="false" type="button">排名分 AR</button>
+          </div>
+          <div class="charts-grid">
+            <figure class="chart-card">
+              <figcaption>
+                <h3>开放域命题</h3>
+                <p>给出题目，不限制体裁，6 个系统各写一首</p>
+              </figcaption>
+              <div class="bars" id="openBars" aria-live="polite"></div>
+            </figure>
+            <figure class="chart-card">
+              <figcaption>
+                <h3>同题对写</h3>
+                <p>与《每日好诗》人类入围诗写同一题、同一体裁</p>
+              </figcaption>
+              <div class="bars" id="parallelBars" aria-live="polite"></div>
+            </figure>
+          </div>
+          <p class="chart-note">AR = Answer Ranking，把评审给每首诗的分转换成排序后算出的分数，用来校正评审口味差异。BIPro 并非项项第一：格式、信息量、均衡性是强项，但“相关性”只有 3.30，仍是相对短板。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cases ============ -->
+    <section class="section section-tint" id="cases">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">04 / 同题对比</p>
+          <h2>同一题目，<br>四种写法</h2>
+          <p class="sec-lede">数字抽象，直接读诗最直观。先别急着看名字和分数，试着凭感觉选一首，再揭晓评审给谁打了高分。</p>
+        </header>
+
+        <div class="case-toolbar reveal">
+          <div class="case-tabs" id="caseTabs" role="tablist" aria-label="选择题目"></div>
+          <button class="btn btn-ghost-dark btn-sm" id="btnBlind" type="button" aria-pressed="false">盲评：隐藏名字和分数</button>
+        </div>
+        <p class="case-summary" id="caseSummary" aria-live="polite"></p>
+        <div class="case-grid" id="caseGrid" aria-live="polite"></div>
+        <p class="source-note">数据来源：论文 Table 3（《燕子》，同题对写）与 Table 7（其余三题，开放域命题），此处节选直接生成、每日好诗与 BIPro 三方对照。文字与分数均按原表，未作改动。综合分满分 10，AR 分为评审排序一致性得分。</p>
+      </div>
+    </section>
+
+    <!-- ============ Online workshop & community ============ -->
+    <section class="section" id="online">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">07 / 现在就能用</p>
+          <h2>把诗磨一遍，<br>再贴到诗社里</h2>
+          <p class="sec-lede">不用装 Python，也不用自备 API Key。在线打磨机直接调用站内模型，写诗、改旧诗、做格律体检；磨好的作品可以一键发布到诗社作品墙，每首 AI 作品都会标注改写方法来自 BIPro 论文。</p>
+        </header>
+        <div class="online-grid">
+          <a class="online-card reveal" href="https://poetry-polish-community.app.workbuddy.host/workshop.html?sharecode=5SVN7PJ62T" target="_blank" rel="noopener">
+            <span class="online-tag">在线工具</span>
+            <h3>诗词打磨机</h3>
+            <p>输入题目写五言绝句，或把现成的五言绝句改写成李白、王维、陶渊明的风格。保留「遮住一句、重写、分数高才换」的完整过程，还能发布到诗社。</p>
+            <span class="online-go">打开打磨机 →</span>
+          </a>
+          <a class="online-card online-card-alt reveal" href="https://poetry-polish-community.app.workbuddy.host/community.html?sharecode=5SVN7PJ62T" target="_blank" rel="noopener">
+            <span class="online-tag">作品社区</span>
+            <h3>诗社社区</h3>
+            <p>看看大家写的原创诗，以及用 BIPro 方法生成、改写的作品。每张作品卡都写明来源：原创、AI 生成或风格改写；AI 作品均标注方法出处（ACL 2025）。</p>
+            <span class="online-go">去诗社逛逛 →</span>
+          </a>
+        </div>
+        <p class="online-note">这是托管在 GitHub Pages 的静态展示站：首页科普、案例、格律体检可以离线使用；「在线打磨」和「诗社社区」托管在 WorkBuddy 云端，点击后会打开新页面，需要在有网络的环境使用。在线模型额度由站长承担，请勿连续快速点击或刷量；生成的模型输出与评分仅供参考。</p>
+      </div>
+    </section>
+
+    <!-- ============ Checker ============ -->
+    <section class="section" id="checker">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">05 / 亲手试</p>
+          <h2>格律体检台</h2>
+          <p class="sec-lede">写一首五言或七言绝句，或者把别人的诗贴进来。浏览器本地检查句数、字数、重字和偶句押韵，不联网、不需要 API Key。</p>
+        </header>
+
+        <div class="checker-layout reveal">
+          <div class="checker-input">
+            <label class="field-label" for="poemInput">粘贴一首绝句（四句，每句五字或七字，标点随意）</label>
+            <textarea id="poemInput" rows="6" spellcheck="false" placeholder="例如：&#10;春风吹绿柳，夜雨润花丛。&#10;静坐闻啼鸟，推窗看月升。"></textarea>
+            <div class="checker-actions">
+              <button class="btn btn-solid btn-sm" id="btnCheck" type="button">开始体检</button>
+              <button class="btn btn-ghost-dark btn-sm" id="btnSampleBad" type="button">填入出韵示例</button>
+              <button class="btn btn-ghost-dark btn-sm" id="btnSampleGood" type="button">填入合律示例</button>
+              <button class="btn btn-text btn-sm" id="btnClear" type="button">清空</button>
+            </div>
+          </div>
+          <div class="checker-result" id="checkerResult" aria-live="polite">
+            <p class="result-placeholder">体检报告会显示在这里。</p>
+          </div>
+        </div>
+        <p class="source-note">规则与 <code>bipro_demo.py</code> 一致：内置平水韵简表共约 <span id="rhymeCount">880</span> 个常用韵脚字。查不到的字会如实标为“无法判定”，不会猜；本工具不检查平仄，也不判断诗写得好不好。</p>
+      </div>
+    </section>
+
+    <!-- ============ Practice / limits ============ -->
+    <section class="section section-ink" id="practice">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker light">06 / 动手与边界</p>
+          <h2>把方法带回<br>自己的电脑</h2>
+          <p class="sec-lede">网页里的演示和体检都是只读的。想在本地真正调用模型跑“直接生成 vs 遮句重写”，下载这个零依赖的 Python 脚本即可。</p>
+        </header>
+
+        <div class="practice-grid">
+          <div class="practice-card reveal">
+            <h3>运行演示脚本</h3>
+            <p>下载后直接双击运行是演示模式，用内置模板走通流程；设置环境变量后接入任意 OpenAI 兼容接口，如 DeepSeek。</p>
+            <pre class="code-block"><code>cd "你的目录"
+$env:BIPRO_API_KEY = "sk-你的key"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+python bipro_demo.py 春夜 --rounds 5 --samples 3</code></pre>
+            <a class="btn btn-solid btn-sm" href="bipro_demo.py" download>下载 bipro_demo.py</a>
+          </div>
+          <div class="practice-card reveal">
+            <h3>BIPro 的核心循环（伪代码）</h3>
+            <pre class="code-block"><code>poem = generate_direct(title)
+
+for round in range(rounds):
+    for i in range(4):
+        # 遮住第 i 句，让模型补写
+        candidate = rewrite_with_mask(poem, i)
+        # 新诗分数更高才替换
+        if score(candidate, title) &gt; score(poem, title):
+            poem = candidate</code></pre>
+            <p class="practice-tip">论文里 <code>score</code> 是分块模型的困惑度；本脚本简化成“模型质检分 + 格式/押韵/重字扣分”。</p>
+          </div>
+        </div>
+
+        <div class="limits">
+          <h3 class="limits-title reveal">别急着封神：四个诚实提醒</h3>
+          <div class="limit-grid">
+            <div class="limit-item reveal"><span>01</span><p><strong>用算力换质量。</strong>每首约 7000 token，是直接生成的百倍以上，不是免费的午餐。</p></div>
+            <div class="limit-item reveal"><span>02</span><p><strong>仍没赢过人类。</strong>同题对写 5.54 对 6.37，BIPro 只是把差距缩小了，不是超越所有诗人。</p></div>
+            <div class="limit-item reveal"><span>03</span><p><strong>样本有限。</strong>结论来自 12 位业余格律诗人的盲评，42 个开放题、87 组同题，不是全民审美。</p></div>
+            <div class="limit-item reveal"><span>04</span><p><strong>网页演示是教学简化。</strong>遮句实验用的是脚本模拟分数，真实验证请看论文表格和原始脚本输出。</p></div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p class="footer-title">AI 写诗实验室</p>
+          <p>科普用途的非官方页面。论文：Xu Zou. <cite>BIPro: Zero-shot Chinese Poem Generation via Block Inverse Prompting Constrained Generation Framework.</cite> ACL 2025 (Long Papers), pp. 1116–1134. 诗句与评分取自论文 Table 2、3、7、8。</p>
+          <p class="footer-note">本页是 GitHub Pages 静态展示页；在线生成与诗社社区请点击「在线打磨」「诗社社区」跳转到 WorkBuddy 在线版，或在本地运行脚本并自备 API Key。</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
